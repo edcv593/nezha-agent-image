@@ -21,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-       - name: Get latest upstream version
+      - name: Get latest upstream version
         id: ver
         run: |
           URL=$(curl -fsSL -o /dev/null -w '%{url_effective}' \
