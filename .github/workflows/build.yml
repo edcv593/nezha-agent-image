@@ -21,12 +21,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Get latest upstream version
+       - name: Get latest upstream version
         id: ver
         run: |
-          V=$(curl -fsSL https://api.github.com/repos/nezhahq/agent/releases/latest | jq -r .tag_name)
-          if [ -z "$V" ] || [ "$V" = "null" ]; then
-            echo "failed to resolve upstream version"
+          URL=$(curl -fsSL -o /dev/null -w '%{url_effective}' \
+            https://github.com/nezhahq/agent/releases/latest)
+          V="${URL##*/tag/}"
+          if [ -z "$V" ] || [ "$V" = "$URL" ]; then
+            echo "failed to resolve upstream version from: $URL"
             exit 1
           fi
           echo "version=$V" >> "$GITHUB_OUTPUT"
